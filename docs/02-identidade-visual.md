@@ -38,8 +38,8 @@ Medidas nas fotos e artes, então são aproximações, não códigos oficiais.
 
 ## Segunda versão do site (29/12/2026)
 O visual do protótipo foi trocado por um mais animado, a pedido. O fluxo de compra continua o mesmo.
-- **Provador:** cortina vinho abre a página e a modelo troca de look na parede verde.
+- **Abertura "Monte":** letreiro MORIAH dourado de ponta a ponta, como no rodapé, sem modelos. A luz nasce atrás do monte Moriá, com uma cruz no alto e Gênesis 22:14. Substituiu a cortina, a pedido.
 - **Arara:** peças em cabides num trilho dourado, balançando com a rolagem, cada foto na proporção real.
-- **Fitas de cetim** e **passarela** horizontal de looks. O laço também aparece no pedido confirmado.
+- **Fitas** de tecido costurado, retas, em champanhe e dourado, com Montserrat (sem itálico nem estrelas, a pedido), e **passarela** horizontal de looks. O laço também aparece no pedido confirmado.
 - Toda animação respeita "movimento reduzido" do aparelho e o botão "Pausar animações".
 - `public/fotos/`: recortes refeitos dos originais do Instagram e ampliados com Real-ESRGAN, sem restauração de rosto. É um paliativo: as fotos originais da câmera continuam sendo o ideal.

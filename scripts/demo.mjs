@@ -5,6 +5,8 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, r
 import path from 'node:path';
 import vm from 'node:vm';
 import sharp from 'sharp';
+// Endereço da demonstração, usado na foto da prévia do link.
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://moriah.apmarcon.workers.dev';
 const raiz = path.resolve(import.meta.dirname, '..'), destino = path.join(raiz, '.demo'), d = (...p) => path.join(destino, ...p);
 rmSync(destino, { recursive: true, force: true });
 cpSync(path.join(raiz, 'src'), d('src'), { recursive: true });
@@ -42,7 +44,6 @@ writeFileSync(d('src/lib/dados-demo.json'), JSON.stringify({ pecas, kit: { id: u
 // Sem servidor de imagens, os tamanhos menores já saem prontos. Precisa bater com demo/imagens.ts.
 for (const f of readdirSync(d('public/fotos')).filter(f => f.endsWith('.webp'))) await Promise.all([160, 400, 800].map(l => sharp(path.join(raiz, 'public/fotos', f)).resize({ width: l, withoutEnlargement: true }).webp({ quality: 84 }).toFile(d('public/fotos', f.replace('.webp', `-${l}.webp`)))));
 
-const r = spawnSync(process.execPath, [path.join(raiz, 'node_modules/next/dist/bin/next'), 'build'], { cwd: destino, stdio: 'inherit' });
+const r = spawnSync(process.execPath, [path.join(raiz, 'node_modules/next/dist/bin/next'), 'build'], { cwd: destino, stdio: 'inherit', env: { ...process.env, NEXT_PUBLIC_SITE_URL: SITE } });
 if (r.status) process.exit(r.status ?? 1);
 console.log('\nDemonstração pronta em .demo/out');
-if (!process.env.NEXT_PUBLIC_SITE_URL) console.log('Aviso: sem NEXT_PUBLIC_SITE_URL, a prévia do link no WhatsApp sai sem foto.');

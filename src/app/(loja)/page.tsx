@@ -1,8 +1,9 @@
 import Image from 'next/image';
+import { Fragment } from 'react';
 import { Fita } from '@/componentes/Laco';
 import { MontarKit } from '@/componentes/MontarKit';
+import { Monte } from '@/componentes/Monte';
 import { Passarela } from '@/componentes/Passarela';
-import { Provador } from '@/componentes/Provador';
 import { VerCategoria, Vitrine } from '@/componentes/Vitrine';
 import { LOJA, brl } from '@/lib/loja';
 import { vitrine } from '@/lib/vitrine';
@@ -18,16 +19,16 @@ const LOOKS = [
   { foto: 'vestido-frente-unica-2', nome: 'Vestido longo com fivela', slug: 'vestido-longo-com-fivela', l: 588, a: 737 },
   { foto: 'calca-flare-1', nome: 'Calça jeans flare', slug: 'calca-jeans-flare', l: 460, a: 575 },
 ];
-const Palavras = ({ t }: { t: string }) => t.split(' ').map((p, n) => <span className="sobe" key={p} style={{ '--n': n } as React.CSSProperties}><span>{p}</span> </span>);
+const Palavras = ({ t }: { t: string }) => t.split(' ').map((p, n) => <Fragment key={p}><span className="sobe" style={{ '--n': n } as React.CSSProperties}><span>{p}</span></span>{' '}</Fragment>);
 
 export default async function Inicio() {
   const v = await vitrine().catch(e => { console.error('Vitrine indisponível', e instanceof Error ? e.message : e); return null; });
   const kit = v?.kits.find(k => k.grupos.length && k.grupos.every(g => g.pecas.length)), eles = v?.pecas.filter(p => p.categoria === 'Para eles') ?? [];
   const looks = LOOKS.map(k => ({ ...k, foto: `/fotos/${k.foto}.webp`, slug: v?.pecas.some(p => p.slug === k.slug) ? k.slug : null }));
   return <>
-    <Provador><h1><Palavras t="Elegância com" /><i className="sobe" style={{ '--n': 2 } as React.CSSProperties}><span>propósito</span><svg viewBox="0 0 400 26" aria-hidden="true" preserveAspectRatio="none"><path d="M4 16C60 4 118 24 182 13s120-9 214-1" pathLength={1} /></svg></i></h1>
+    <Monte><h1><Palavras t="Elegância com" /><i className="sobe" style={{ '--n': 2 } as React.CSSProperties}><span>propósito</span><svg viewBox="0 0 400 26" aria-hidden="true" preserveAspectRatio="none"><path d="M4 16C60 4 118 24 182 13s120-9 214-1" pathLength={1} /></svg></i></h1>
       <p>Moda cristã feminina, do casual ao elegante. Escolha, pague e receba sem esperar atendimento.</p>
-      <div className="acoes"><a className="bt claro" href="#pecas">Ver as peças</a>{kit && <a className="bt linha" href="#kit">Montar um kit</a>}</div></Provador>
+      <div className="acoes"><a className="bt claro" href="#pecas">Ver as peças</a>{kit && <a className="bt linha" href="#kit">Montar um kit</a>}</div></Monte>
     <Fita textos={['Elegância com propósito', 'Moda cristã', 'Santa Maria, RS', 'Do casual ao elegante']} />
     <section className="faixa vitrine" id="pecas"><div className="dentro">{v ? <Vitrine pecas={v.pecas} /> : <><h2>Peças na <i>arara</i></h2><p style={{ marginTop: 16 }}>A vitrine está fora do ar por alguns instantes. Atualize a página ou fale com a gente no <a href={LOJA.whatsapp}>WhatsApp</a>.</p></>}</div></section>
     <Passarela looks={looks} whatsapp={LOJA.whatsapp} />

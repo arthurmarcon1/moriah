@@ -47,7 +47,7 @@ No Cloudflare, em Workers, importe o repositório e use:
 | Nome do projeto | `moriah` (igual ao `name` de `wrangler.jsonc`) |
 | Build command | `npm run demo` |
 | Deploy command | `npx wrangler deploy` |
-| Variável de build | `NEXT_PUBLIC_SITE_URL` com o endereço final, sem barra no fim. Faz a foto aparecer na prévia do link |
+| Variável de build | nenhuma. Se o endereço mudar, use `NEXT_PUBLIC_SITE_URL` ou troque em `scripts/demo.mjs` |
 
 Para testar aqui: `npm run demo`, `npx wrangler dev` e `node testes/demo.mjs`.
 
