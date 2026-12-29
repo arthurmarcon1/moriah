@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Moriah loja online</title>
+<meta name="claude:search" content="Protótipo navegável de loja virtual de roupas Moriah, moda cristã, em verde-oliva, creme e dourado. Dá para filtrar peças, escolher tamanho, montar um kit, fechar um pedido simulado e ver o estoque baixar no painel da loja. Também: e-commerce de moda, catálogo com sacola e controle de estoque.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Moda cristã feminina em Santa Maria. Elegância com propósito, do casual ao elegante.">
+<link rel="icon" href="img/icone.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="aviso">Protótipo: nenhuma compra é cobrada.</div>
+<header class="topo"><div class="dentro">
+  <a class="marca" href="#inicio">MORIAH<small>ELEGÂNCIA COM PROPÓSITO</small></a>
+  <nav aria-label="Principal"><a href="#pecas">Peças</a><a href="#kit">Monte seu kit</a><a href="#eles">Para eles</a><a href="#visita">A loja</a><a href="#painel">Painel da loja</a></nav>
+  <button class="sacola" id="abrirSacola">Sacola <b id="conta">0</b></button>
+</div></header>
+
+<main id="loja">
+  <section class="abre" id="inicio">
+    <img class="foto" src="img/parede-moriah.jpg" alt="Modelo com vestido floral marinho em frente à parede verde da loja, com o letreiro dourado Moriah">
+    <div class="texto">
+      <h1>Elegância com <i>propósito</i></h1>
+      <p>Moda cristã feminina, do casual ao elegante. Escolha, pague e receba sem esperar atendimento.</p>
+      <div class="acoes"><a class="bt claro" href="#pecas">Ver as peças</a><a class="bt linha" href="#kit">Montar um kit</a></div>
+    </div>
+  </section>
+
+  <section class="faixa" id="pecas"><div class="dentro">
+    <div class="cab"><h2>Peças na <i>arara</i></h2><input class="busca" id="busca" type="search" placeholder="Buscar peça" aria-label="Buscar peça"></div>
+    <div class="filtros" id="filtros" role="group" aria-label="Categorias"></div>
+    <div class="grade" id="grade"></div>
+    <p class="nota" style="margin-top:28px">Fotos do @moriah.brasil. Preços com * são de exemplo; os demais foram publicados no Instagram em dezembro de 2026. Tamanhos e quantidades são de exemplo.</p>
+  </div></section>
+
+  <section class="faixa kit" id="kit"><div class="dentro">
+    <div class="cena"><img src="img/saia-midi-verde.jpg" alt="Look com regata preta e saia midi verde" loading="lazy">
+      <div class="etiqueta"><svg viewBox="0 0 112 62" aria-hidden="true"><path d="M53 27 28 61l5-15-14 4z" fill="#64101a"/><path d="M59 27l25 34-5-15 14 4z" fill="#64101a"/><path d="M54 24C40 4 14-2 8 8s4 26 14 26 24-4 32-10z" fill="#8e1b28"/><path d="M58 24C72 4 98-2 104 8s-4 26-14 26-24-4-32-10z" fill="#8e1b28"/><path d="M52 23C40 14 24 10 20 15s4 13 12 13 14-2 20-5zM60 23c12-9 28-13 32-8s-4 13-12 13-14-2-20-5z" fill="#64101a"/><rect x="49" y="16" width="14" height="16" rx="5" fill="#a62635"/></svg><span>Kit presente</span><b>R$ 99,90</b></div></div>
+    <div><h2>Uma saia, uma blusa, <i>um look pronto</i></h2><p>Combine a saia com regata ou t-shirt e leve as duas peças por R$ 99,90.</p><div id="montar"></div></div>
+  </div></section>
+
+  <section class="duas"><div><h2>Cartão <i>presente</i></h2><p>Para deixar quem você ama escolher. No site final, a cliente define o valor, paga na hora e o cartão chega por e-mail ou pode ser retirado na loja.</p><a class="bt claro" href="https://wa.link/ci8373">Pedir pelo WhatsApp</a></div><img src="img/cartao-presente.jpg" alt="Cartão presente Moriah em envelope verde" loading="lazy"></section>
+
+  <section class="duas eles" id="eles"><img src="img/polo-mormaii-cores.jpg" alt="Polos Mormaii em marinho, off white e bordô" loading="lazy"><div><h2>Para <i>eles</i></h2><p>Polos e camisetas Mormaii e básicas MMT Brand, a partir de R$ 49,90.</p><button class="bt" id="verEles">Ver peças masculinas</button></div></section>
+
+  <section class="faixa visita" id="visita"><div class="dentro"><img src="img/vestido-tomara-que-caia-1.jpg" alt="Interior da loja Moriah com araras douradas e parede verde" loading="lazy"><div><h2>A loja também está de <i>portas abertas</i></h2><p>Compre pelo site e retire em Santa Maria, ou passe para provar com calma. Se ficar dúvida de tamanho, a gente responde no WhatsApp.</p><div class="acoes"><a class="bt" href="https://wa.link/ci8373">Falar no WhatsApp</a><a class="bt linha" href="https://www.instagram.com/moriah.brasil/">Ver o Instagram</a></div></div></div></section>
+</main>
+
+<main id="gestao" class="faixa" hidden><div class="dentro">
+  <div class="cab"><h1 style="font-size:clamp(32px,5vw,50px)">Painel da <i>loja</i></h1><a class="bt linha" href="#inicio">Voltar para a loja</a></div>
+  <p style="max-width:62ch">Esta é a área que só a equipe da Moriah acessa, com senha. A venda no site baixa o estoque sozinha. Vendeu no balcão? Toque no menos do tamanho e o site já fica certo.</p>
+  <div class="nums" id="nums"></div>
+  <div class="gestao"><section><h3>Estoque</h3><p class="nota">Em vinho, tamanhos com uma peça ou nenhuma. Quantidades de exemplo.</p><div id="estoque"></div></section>
+  <section><h3>Pedidos</h3><div id="pedidos"></div><h3 style="margin-top:36px">Movimentações</h3><ul class="baixa" id="movs"></ul><button class="txt" id="zerar">Recomeçar a demonstração</button></section></div>
+</div></main>
+
+<footer class="faixa"><div class="dentro"><a class="marca" href="#inicio">MORIAH<small>ELEGÂNCIA COM PROPÓSITO</small></a><nav aria-label="Rodapé"><a href="https://www.instagram.com/moriah.brasil/">Instagram</a><a href="https://wa.link/ci8373">WhatsApp</a><a href="#painel">Painel da loja</a></nav><p class="nota">Moda cristã feminina, Santa Maria, RS. Endereço, horário, CNPJ e política de trocas entram aqui na versão final.</p></div></footer>
+
+<dialog id="peca" aria-label="Detalhes da peça"></dialog>
+<dialog id="carrinho" aria-label="Sacola de compras"></dialog>
+<div id="fala" role="status" hidden></div>
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
