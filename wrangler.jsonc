@@ -1,0 +1,7 @@
+{
+  // Demonstração da loja: só arquivos estáticos, sem banco e sem chaves. Gere com "npm run demo".
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "moriah",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./.demo/out", "not_found_handling": "404-page" }
+}

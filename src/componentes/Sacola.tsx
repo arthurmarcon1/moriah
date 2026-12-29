@@ -1,6 +1,7 @@
 'use client';
 import Image from 'next/image';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { chamar } from '@/lib/chamar';
 import { digitos } from '@/lib/cliente';
 import { brl } from '@/lib/loja';
 import type { Conferida, Item } from '@/lib/sacola';
@@ -34,7 +35,7 @@ export function ProvedorSacola({ children }: { children: React.ReactNode }) {
   const conferir = useCallback(async (novos: Item[]) => {
     const minha = ++vez.current; setOcupada(true);
     try {
-      const x = await fetch('/api/sacola', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ itens: novos }) });
+      const x = await chamar('/api/sacola', { itens: novos });
       if (minha !== vez.current) return;
       if (x.status === 400) { gravar([]); setItens([]); setR(null); setAvisos(['A sacola guardada não valia mais e foi esvaziada.']); return; }
       const d = await x.json();
@@ -61,7 +62,7 @@ export function ProvedorSacola({ children }: { children: React.ReactNode }) {
     setOcupada(true); setCampos({}); setAvisos([]);
     try {
       const { nome, email, telefone, ...endereco } = form;
-      const x = await fetch('/api/pedidos', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ itens: r.itens, cliente: { nome, email, telefone }, entrega: escolhida.id, endereco: comEndereco ? endereco : null, totalVisto: total }) });
+      const x = await chamar('/api/pedidos', { itens: r.itens, cliente: { nome, email, telefone }, entrega: escolhida.id, endereco: comEndereco ? endereco : null, totalVisto: total });
       const d = await x.json();
       if (x.ok) { gravar([]); location.assign(d.pagar ?? `/pedido/${d.id}`); return; }
       if (d.mudou) { setEtapa('sacola'); await conferir(r.itens); }

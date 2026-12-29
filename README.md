@@ -36,4 +36,21 @@ O primeiro `banco:local` cria o `.env.local` com pagamento simulado. Painel em `
 | `node testes/navegador.mjs loja` ou `painel` | percorre o site no navegador, com o banco local e o site no ar. Rode só no banco local: ele cria pedidos e muda estoque. |
 | `npm run tipos:banco` | recria os tipos depois de uma migração |
 
+## Demonstração para a cliente (Cloudflare Workers)
+
+`npm run demo` gera em `.demo/out` uma versão só de arquivos estáticos, com as mesmas telas da loja. Não usa banco, login nem chave: estoque, pedidos e painel ficam no navegador de quem abre. O que muda em relação à loja está em `demo/`.
+
+No Cloudflare, em Workers, importe o repositório e use:
+
+| Campo | Valor |
+|---|---|
+| Nome do projeto | `moriah` (igual ao `name` de `wrangler.jsonc`) |
+| Build command | `npm run demo` |
+| Deploy command | `npx wrangler deploy` |
+| Variável de build | `NEXT_PUBLIC_SITE_URL` com o endereço final, sem barra no fim. Faz a foto aparecer na prévia do link |
+
+Para testar aqui: `npm run demo`, `npx wrangler dev` e `node testes/demo.mjs`.
+
+## Loja de verdade
+
 Para publicar, siga `docs/05-colocar-no-ar.md`.

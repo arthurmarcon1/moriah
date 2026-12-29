@@ -21,7 +21,7 @@ try {
     await toques(p, 'inicio-390');
     ok(await p.locator('.grade .peca').count() >= 12 && !(await p.locator('.grade').innerText()).includes('Vestido floral'), 'só peças com preço publicado aparecem');
     await p.getByRole('searchbox').fill('xyz'); ok(await p.getByText('Nenhuma peça encontrada').isVisible(), 'busca sem resultado');
-    await p.getByRole('searchbox').fill('sandalia'); ok(await p.locator('.grade .peca').count() === 1, 'busca sem acento');
+    await p.getByRole('searchbox').fill('sandalia'); await p.getByText('1 peça', { exact: true }).waitFor(); ok(await p.locator('.grade .peca').count() === 1, 'busca sem acento');
     await p.goto(`${SITE}/peca/vestido-verde-de-alcinha`);
     ok(await p.getByRole('button', { name: 'GG esgotado' }).isDisabled(), 'tamanho sem estoque desativado');
     const a = await est('vestido-verde-de-alcinha', 'M');

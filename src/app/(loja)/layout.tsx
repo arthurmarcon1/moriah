@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { AvisoTeste } from '@/componentes/AvisoTeste';
 import { Marcador } from '@/componentes/Marcador';
 import { Movimento } from '@/componentes/Movimento';
 import { BotaoSacola, ProvedorSacola } from '@/componentes/Sacola';
@@ -10,7 +11,7 @@ const Marca = () => <Link className="marca" href="/">MORIAH<small>ELEGÂNCIA COM
 export default function Loja({ children }: { children: React.ReactNode }) {
   return <ProvedorSacola><Movimento />
     <a className="pular" href="#conteudo">Pular para o conteúdo</a>
-    {modoSimulado() && <div className="aviso">Loja em teste: nenhuma compra é cobrada.</div>}
+    {modoSimulado() && <AvisoTeste />}
     <header className="topo"><div className="dentro"><Marca />
       <nav aria-label="Principal"><Link href="/#pecas">Peças</Link><Link href="/#looks">Looks</Link><Link href="/#kit">Monte seu kit</Link><Link href="/#eles">Para eles</Link><Link href="/#visita">A loja</Link><Link href="/contato">Contato</Link></nav>
       <BotaoSacola /></div></header>

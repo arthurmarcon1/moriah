@@ -1,0 +1,10 @@
+import base from './dados-demo.json';
+export type Tamanho = { id: string; tamanho: string; cor: string; livre: number };
+export type Foto = { src: string; alt: string; l: number; a: number };
+export type Peca = { id: string; slug: string; nome: string; categoria: string; descricao: string; preco: number; fotos: Foto[]; tamanhos: Tamanho[] };
+export type Kit = { id: string; nome: string; preco: number; grupos: { grupo: number; pecas: Peca[] }[] };
+export type Entrega = { id: string; nome: string; preco: number };
+export const PECAS: Peca[] = base.pecas, ENTREGAS: Entrega[] = base.entregas;
+export const kitsDe = (pecas: Peca[]): Kit[] => [{ ...base.kit, grupos: base.kit.grupos.map((g, n) => ({ grupo: n + 1, pecas: g.flatMap(id => pecas.find(p => p.id === id) ?? []) })) }];
+export const vitrine = async () => ({ pecas: PECAS, kits: kitsDe(PECAS) });
+export const pecaAgora = async (slug: string) => PECAS.find(p => p.slug === slug) ?? null;

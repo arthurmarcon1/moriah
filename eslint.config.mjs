@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "prototipo/**",
     ".banco-local/**",
+    ".demo/**",
+    ".wrangler/**",
   ]),
 ]);
 
