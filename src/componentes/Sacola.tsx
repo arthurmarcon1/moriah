@@ -21,7 +21,7 @@ async function voar(origem?: Element | null) {
   const c = document.createElement('img'); c.src = foto.currentSrc || foto.src; c.alt = ''; c.className = 'voando';
   Object.assign(c.style, { left: `${de.left}px`, top: `${de.top}px`, width: `${de.width}px`, height: `${de.height}px` }); document.body.append(c);
   const x = para.left + para.width / 2 - de.left - de.width / 2, y = para.top + para.height / 2 - de.top - de.height / 2;
-  try { await c.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${x * 0.35}px,${y * 0.35 - 60}px) scale(.42) rotate(-7deg)`, opacity: 1, offset: 0.5 }, { transform: `translate(${x}px,${y}px) scale(.05) rotate(9deg)`, opacity: 0.5 }], { duration: 620, easing: 'cubic-bezier(.5,0,.3,1)' }).finished; } catch {} finally { c.remove(); }
+  try { await c.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${x * 0.35}px,${y * 0.35 - 60}px) scale(.42)`, opacity: 1, offset: 0.5 }, { transform: `translate(${x}px,${y}px) scale(.05)`, opacity: 0.5 }], { duration: 620, easing: 'cubic-bezier(.5,0,.3,1)' }).finished; } catch {} finally { c.remove(); }
 }
 const VAZIO = { nome: '', email: '', telefone: '', cep: '', rua: '', numero: '', complemento: '', bairro: '', cidade: '', uf: '' };
 

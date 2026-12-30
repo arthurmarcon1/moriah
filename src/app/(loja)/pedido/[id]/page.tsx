@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { Acompanhar } from '@/componentes/Acompanhar';
-import { Laco } from '@/componentes/Laco';
 import { bancoServidor } from '@/lib/banco';
 import { LOJA, brl, dataHora, situacao } from '@/lib/loja';
 import { ehCodigo, linkPagamento } from '@/lib/pedidos';
@@ -15,7 +14,7 @@ export default async function PaginaPedido({ params, searchParams }: { params: P
   if (error) throw new Error('Pedido indisponível'); if (!p) notFound();
   const nome = p.cliente_nome.split(' ')[0], noPrazo = new Date(p.expira_em) > new Date(), espera = p.status === 'aguardando_pagamento', pago = ['pago', 'separado', 'enviado', 'entregue'].includes(p.status);
   async function pagar() { 'use server'; const link = await linkPagamento(id).catch(() => null); redirect(link ?? `/pedido/${id}?erro=1`); }
-  return <section className="faixa"><div className="pedido">{pago && <Laco className="festa" />}
+  return <section className="faixa"><div className="pedido">
     <h1>Pedido {p.numero} <i>{pago ? 'confirmado' : espera && noPrazo ? 'reservado' : 'não concluído'}</i></h1>
     {pago && <p>{nome}, seu pagamento foi confirmado. Situação: <b>{situacao(p.status, p.entrega_id)}</b>.</p>}
     {espera && noPrazo && <>{(await searchParams).erro && <p className="alerta" role="alert">O meio de pagamento não respondeu. Tente de novo em instantes.</p>}<p>{nome}, suas peças estão reservadas até {dataHora(p.expira_em)}.</p><form action={pagar} style={{ margin: '18px 0' }}><button className="bt">Pagar agora</button></form></>}

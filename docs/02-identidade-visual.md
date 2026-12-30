@@ -14,8 +14,10 @@ Medidas nas fotos e artes, então são aproximações, não códigos oficiais.
 | Dourado | `#c4a660` | capa do destaque e letreiro | fios, foco, detalhes |
 | Creme | `#f6f1eb` | capa do destaque "Looks" | fundo da página |
 | Champanhe | `#f3e3c0` | textos claros das artes | texto sobre oliva |
-| Kraft | `#d18e4f` | sacola da loja | faixa masculina |
-| Vinho | `#7a1520` | laço das etiquetas | últimas peças e avisos |
+| Areia | `#ebe4d8` | creme mais fechado | fundo do kit |
+| Aviso | `#6b4e12` | dourado escurecido | erros e estoque baixo |
+
+Sem vermelho nem vinho em nenhuma parte da interface, a pedido (30/12/2026).
 
 ## Tipografia
 - **Playfair Display 400**, com uma palavra em itálico no título. É a mais próxima, com licença livre, da serifa que elas usam nas artes.
@@ -26,9 +28,8 @@ Medidas nas fotos e artes, então são aproximações, não códigos oficiais.
 `id-visual/logo/` tem uma **recriação** do nome com o lema, feita em Playfair. Serve para o protótipo. Troque pelo arquivo original antes de publicar.
 
 ## Elementos próprios
-- Parede oliva com letreiro dourado: a abertura estende a cor da parede pela página.
-- Etiqueta oliva com fio dourado e laço vinho: usada no kit. Não espalhe pela página, ela perde a graça.
-- Sacola kraft: referência de embalagem e da faixa masculina.
+- Parede oliva com letreiro dourado: aparece nas fotos da abertura, nunca desenhada.
+- Nada de ilustração: sem laço, cabide, etiqueta, monte ou fita. O destaque vem da foto, da tipografia e do movimento.
 
 ## Fotos
 - `id-visual/fotos-instagram/`: capturas do perfil, com cerca de 590px de largura. Boas para protótipo, pequenas para produção.
@@ -36,10 +37,11 @@ Medidas nas fotos e artes, então são aproximações, não códigos oficiais.
 - `id-visual/referencias/`: artes completas, para consulta.
 - Para o site final, peça as fotos originais do celular ou da câmera, sem texto por cima, e a autorização de uso de imagem das modelos.
 
-## Segunda versão do site (29/12/2026)
-O visual do protótipo foi trocado por um mais animado, a pedido. O fluxo de compra continua o mesmo.
-- **Abertura "Monte":** letreiro MORIAH dourado de ponta a ponta, como no rodapé, sem modelos. A luz nasce atrás do monte Moriá, com uma cruz no alto e Gênesis 22:14. Substituiu a cortina, a pedido.
-- **Arara:** peças em cabides num trilho dourado, balançando com a rolagem, cada foto na proporção real.
-- **Fitas** de tecido costurado, retas, em champanhe e dourado, com Montserrat (sem itálico nem estrelas, a pedido), e **passarela** horizontal de looks. O laço também aparece no pedido confirmado.
+## Terceira versão do site (30/12/2026)
+A segunda versão (monte, arara com cabides, fitas e passarela vinho) foi trocada por uma mais séria e sóbria, a pedido. O fluxo de compra continua o mesmo.
+- **Abertura:** título de um lado e foto inteira do outro, trocando de look na mesma parede da loja.
+- **Versículo:** Gênesis 22:14 só em tipografia, com as palavras acendendo na rolagem.
+- **Movimento:** fotos que se revelam de baixo para cima, looks que andam de lado, foto da loja que se abre e o letreiro do rodapé. Sem balanço, pulo ou rotação.
 - Toda animação respeita "movimento reduzido" do aparelho e o botão "Pausar animações".
-- `public/fotos/`: recortes refeitos dos originais do Instagram e ampliados com Real-ESRGAN, sem restauração de rosto. É um paliativo: as fotos originais da câmera continuam sendo o ideal.
+- **Fotos inteiras:** nada de recorte por layout; cada foto usa a proporção original.
+- `public/fotos/`: nas 12 peças à venda e em `manequins`, a etiqueta de preço ou o texto da arte foi removido digitalmente e o trecho coberto foi **reconstruído por IA** (LaMa), depois ampliado com Real-ESRGAN. Barra, lateral ou fundo nesse trecho são aproximação. Serve para o protótipo: antes de vender, troque pelas fotos originais.

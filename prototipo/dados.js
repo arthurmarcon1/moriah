@@ -22,7 +22,7 @@ const PRODUTOS = [
   { id: 'sandalia', nome: 'Sandália Vizzano', cat: 'Calçados', preco: 99.9, fotos: ['sandalia-vizzano'], desc: 'Rasteira prata com tiras entrelaçadas.', grade: { 35: 1, 36: 2, 37: 2, 38: 1, 39: 1 } },
   { id: 'chinelo', nome: 'Chinelo Petite', cat: 'Calçados', preco: 49.9, fotos: ['chinelo-petite'], desc: 'Liso, em branco, preto e areia com glitter.', grade: { 35: 3, 36: 4, 37: 4, 38: 2, 39: 1 } },
   { id: 'chinelo-estampado', nome: 'Chinelo Petite estampado', cat: 'Calçados', preco: 59.9, fotos: ['chinelo-petite-estampado'], desc: 'Estampas coloridas da Petite Jolie.', grade: { 35: 2, 36: 3, 37: 2, 38: 3, 39: 0 } },
-  { id: 'polo', nome: 'Polo Mormaii', cat: 'Para eles', preco: 119.9, fotos: ['polo-mormaii', 'polo-mormaii-cores'], desc: 'Piquet encorpado. Cinza, verde, marinho, off white e bordô.', grade: { P: 2, M: 3, G: 3, GG: 2 } },
+  { id: 'polo', nome: 'Polo Mormaii', cat: 'Para eles', preco: 119.9, fotos: ['polo-mormaii'], desc: 'Piquet encorpado. Cinza, verde, marinho, off white e bordô.', grade: { P: 2, M: 3, G: 3, GG: 2 } },
   { id: 'camiseta-mormaii', nome: 'Camiseta Mormaii', cat: 'Para eles', preco: 99.9, fotos: ['camiseta-mormaii'], desc: 'Malha macia com bordado discreto no peito.', grade: { P: 1, M: 2, G: 3, GG: 1 } },
   { id: 'camiseta-mmt', nome: 'Camiseta MMT Brand', cat: 'Para eles', preco: 49.9, fotos: ['camiseta-mmt'], desc: 'Básica do dia a dia. Em bege, preto, terracota e vinho.', grade: { P: 4, M: 4, G: 5, GG: 3 } }
 ];

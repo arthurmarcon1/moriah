@@ -24,5 +24,5 @@ export default async function PaginaPeca({ params }: Props) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
     <nav className="migalha" aria-label="Você está em"><Link href={`/?categoria=${encodeURIComponent(p.categoria)}#pecas`}>← {p.categoria}</Link></nav>
     <Ficha peca={p} />
-    {outras.length > 0 && <div className="tambem"><h2 data-surge>Na mesma <i>arara</i></h2><div className="grade arara">{outras.map((x, n) => <CartaoPeca key={x.id} peca={x} n={n} />)}</div></div>}</div></section>;
+    {outras.length > 0 && <div className="tambem"><h2 data-surge>Veja <i>também</i></h2><div className="grade">{outras.map((x, n) => <CartaoPeca key={x.id} peca={x} n={n} />)}</div></div>}</div></section>;
 }

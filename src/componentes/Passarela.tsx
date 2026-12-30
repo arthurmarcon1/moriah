@@ -20,8 +20,8 @@ export function Passarela({ looks, whatsapp }: { looks: Look[]; whatsapp: string
     const o = new ResizeObserver(medir); o.observe(document.documentElement); addEventListener('scroll', rolou, { passive: true }); t.addEventListener('focusin', foco);
     return () => { o.disconnect(); removeEventListener('scroll', rolou); t.removeEventListener('focusin', foco); cancelAnimationFrame(q); };
   }, []);
-  return <section className="passarela" id="looks" ref={secao}><div className="palco"><span className="gigante" aria-hidden="true">Moriah</span>
-    <div className="trilho" ref={trilho}><header><h2>Na nossa <i>passarela</i></h2><p>Os looks da Moriah, na rua e na loja.</p></header>
+  return <section className="passarela" id="looks" ref={secao}><div className="palco"><span className="fio" aria-hidden="true" />
+    <div className="trilho" ref={trilho}><header><h2>Looks <i>completos</i></h2><p>Na rua e na loja, para ver como a peça veste.</p></header>
       {looks.map(k => { const dentro = <><span className="moldura" style={{ aspectRatio: `${k.l}/${k.a}` }}><Image src={k.foto} alt={k.nome} fill quality={88} sizes="(max-width:899px) 74vw, 520px" /></span><strong>{k.nome}</strong><span className="ir">{k.slug ? 'Ver a peça' : 'Consultar no WhatsApp'}</span></>; return k.slug ? <Link className="look" key={k.foto} href={`/peca/${k.slug}`} prefetch={false}>{dentro}</Link> : <a className="look" key={k.foto} href={whatsapp}>{dentro}</a>; })}
     </div></div></section>;
 }

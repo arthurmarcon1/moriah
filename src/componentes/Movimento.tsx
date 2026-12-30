@@ -1,7 +1,7 @@
 'use client';
 import { useEffect } from 'react';
 
-/** Liga as animações da loja: elementos que surgem na rolagem e o vento na arara. Sem JavaScript ou com movimento reduzido, tudo já aparece parado. */
+/** Liga as animações da loja: elementos que surgem na rolagem. Sem JavaScript ou com movimento reduzido, tudo já aparece parado. */
 export function Movimento() {
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -13,18 +13,7 @@ export function Movimento() {
     raiz.dataset.anima = ''; buscar(document);
     const novos = new MutationObserver(l => l.forEach(m => m.addedNodes.forEach(n => { if (n instanceof Element) { if (n.matches('[data-surge]:not([data-viu])')) olho.observe(n); buscar(n); } })));
     novos.observe(document.body, { childList: true, subtree: true });
-
-    let antes = scrollY, vento = 0, quadro = 0;
-    const soprar = () => {
-      const v = scrollY - antes; antes = scrollY;
-      vento += (Math.max(-5, Math.min(5, v * 0.09)) - vento) * 0.14;
-      const parou = Math.abs(vento) < 0.02 && !v; if (parou) vento = 0;
-      document.querySelectorAll<HTMLElement>('.arara').forEach(a => a.style.setProperty('--vento', `${vento.toFixed(3)}deg`));
-      quadro = parou ? 0 : requestAnimationFrame(soprar);
-    };
-    const rolou = () => { if (!quadro && raiz.dataset.parado === undefined) quadro = requestAnimationFrame(soprar); };
-    addEventListener('scroll', rolou, { passive: true });
-    return () => { olho.disconnect(); novos.disconnect(); removeEventListener('scroll', rolou); cancelAnimationFrame(quadro); delete raiz.dataset.anima; };
+    return () => { olho.disconnect(); novos.disconnect(); delete raiz.dataset.anima; };
   }, []);
   return null;
 }
